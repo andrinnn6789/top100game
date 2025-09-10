@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "q52HSX3wv/gX86n4c/mXrM1gxKdcO8t32mtC69qXiY8=",
+  "Source": "WebCore",
+  "BasePath": "_content/WebCore",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

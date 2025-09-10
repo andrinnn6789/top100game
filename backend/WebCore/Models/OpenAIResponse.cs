@@ -1,0 +1,29 @@
+﻿// Models/OpenAIModels.cs
+using System.Text.Json.Serialization;
+
+namespace WebCore.Models
+{
+    public class OpenAiResponse
+    {
+        [JsonPropertyName("id")]
+        public string Id { get; set; } = string.Empty;
+        
+        [JsonPropertyName("object")]
+        public string Object { get; set; } = string.Empty;
+        
+        [JsonPropertyName("created")]
+        public long Created { get; set; }
+        
+        [JsonPropertyName("model")]
+        public string Model { get; set; } = string.Empty;
+        
+        [JsonPropertyName("choices")]
+        public List<Choice> Choices { get; set; } = new();
+        
+        [JsonPropertyName("usage")]
+        public Usage? Usage { get; set; }
+        
+        [JsonPropertyName("error")]
+        public OpenAiError? Error { get; set; }
+    }
+}

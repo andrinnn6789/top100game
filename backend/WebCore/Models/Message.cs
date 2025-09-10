@@ -1,0 +1,18 @@
+﻿using System.Text.Json.Serialization;
+
+namespace WebCore.Models;
+
+public class Message
+{
+    [JsonPropertyName("role")]
+    public string Role { get; set; } = string.Empty;
+        
+    [JsonPropertyName("content")]
+    public string Content { get; set; } = string.Empty;
+        
+    [JsonPropertyName("refusal")]
+    public string? Refusal { get; set; }
+        
+    [JsonPropertyName("annotations")]
+    public List<object> Annotations { get; set; } = new();
+}

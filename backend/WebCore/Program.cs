@@ -2,32 +2,35 @@ using WebCore.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Railway Port Configuration
+var port = Environment.GetEnvironmentVariable("PORT") ?? "5062";
+builder.WebHost.UseUrls($"http://+:{port}");
+
 // Services registrieren
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<StaticThemeService>();
-
-// WICHTIG: StaticThemeService statt AiThemeService registrieren
-builder.Services.AddScoped<StaticThemeService>();
-
-// HTTP Client (optional, falls noch andere Services ihn brauchen)
 builder.Services.AddHttpClient();
 
-// CORS für Frontend
+// CORS für Frontend - WICHTIG: Update diese URLs später!
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins("http://localhost:3000", "http://localhost:5173") // React/Vite Dev Server
-              .AllowAnyMethod()
-              .AllowAnyHeader()
-              .AllowCredentials();
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:5173",
+                "https://rankmaster.vercel.app" // Deine Frontend-URL
+            )
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+            .AllowCredentials();
     });
 });
 
 var app = builder.Build();
 
-// Pipeline konfigurieren
+// Pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -36,54 +39,28 @@ if (app.Environment.IsDevelopment())
 app.UseRouting();
 app.UseCors();
 
+// Health Check Endpoint (wichtig für Railway)
+app.MapGet("/", () => "RankMaster Backend is running!");
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
+
 app.MapControllers();
 app.MapHub<GameHub>("/gameHub");
 
-// Theme Collection Setup und Validierung beim App-Start
+// Theme Collection Setup
 using (var scope = app.Services.CreateScope())
 {
     var themeService = scope.ServiceProvider.GetRequiredService<StaticThemeService>();
-    
-    Console.WriteLine("🚀 Starting RankMaster Backend...");
-    Console.WriteLine("📋 Checking theme collection...");
+    Console.WriteLine("🚀 Starting RankMaster Backend on Railway...");
     
     try
     {
-        // Prüfe verfügbare Themes
-        var availableThemes = await themeService.GetAvailableThemeIds();
         var totalThemes = await themeService.GetTotalThemeCount();
-        
-        if (totalThemes == 0)
-        {
-            Console.WriteLine("⚠️ No themes found - this will create a sample collection file");
-            Console.WriteLine("💡 Please replace it with the complete top100-collection.json");
-        }
-        else
-        {
-            Console.WriteLine($"✅ Found {totalThemes} themes in collection");
-            
-            // Validiere Collection
-            var isValid = await themeService.ValidateCollection();
-            
-            if (isValid)
-            {
-                Console.WriteLine("✅ Theme collection validation passed");
-                Console.WriteLine($"📊 Available themes: {string.Join(", ", availableThemes.Take(5))}...");
-            }
-            else
-            {
-                Console.WriteLine("❌ Theme collection validation failed - check console for details");
-            }
-        }
+        Console.WriteLine($"✅ Found {totalThemes} themes in collection");
     }
     catch (Exception ex)
     {
-        Console.WriteLine($"❌ Error during theme collection setup: {ex.Message}");
-        Console.WriteLine("💡 Make sure the top100-collection.json file is in WebCore/Data/Top100List/");
+        Console.WriteLine($"⚠️ Theme collection setup: {ex.Message}");
     }
-    
-    Console.WriteLine("🎯 RankMaster Backend is ready!");
-    Console.WriteLine("🌐 Frontend can connect to: http://localhost:5062/gameHub");
 }
 
 app.Run();

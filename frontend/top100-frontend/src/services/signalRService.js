@@ -11,7 +11,7 @@ class SignalRService {
     this.callbacks = new Map();
   }
 
-  async connect(baseUrl = 'http://localhost:5062') {
+  async connect(baseUrl = 'https://brilliant-wholeness-production-5f2b.up.railway.app') {
     try {
       this.connection = new HubConnectionBuilder()
         .withUrl(`${baseUrl}/gameHub`)

@@ -61,7 +61,7 @@ export default function App() {
     const connectSignalR = async () => {
       try {
         const connection = new HubConnectionBuilder()
-          .withUrl('http://localhost:5062/gameHub')
+          .withUrl('https://brilliant-wholeness-production-5f2b.up.railway.app/gameHub')
           .withAutomaticReconnect([0, 1000, 2000, 5000, 10000])
           .configureLogging(LogLevel.Information)
           .build();

@@ -20,7 +20,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
                 "http://localhost:3000",
                 "http://localhost:5173",
-                "https://top100game-virid.vercel.app/" // Deine Frontend-URL
+                "https://top100game-virid.vercel.app" // Deine Frontend-URL
             )
             .AllowAnyMethod()
             .AllowAnyHeader()
@@ -50,7 +50,7 @@ app.MapHub<GameHub>("/gameHub");
 using (var scope = app.Services.CreateScope())
 {
     var themeService = scope.ServiceProvider.GetRequiredService<StaticThemeService>();
-    Console.WriteLine("🚀 Starting RankMaster V2 Backend on Railway...");
+    Console.WriteLine("🚀 Starting RankMaster V3 Backend on Railway...");
     
     try
     {

@@ -50,7 +50,7 @@ app.MapHub<GameHub>("/gameHub");
 using (var scope = app.Services.CreateScope())
 {
     var themeService = scope.ServiceProvider.GetRequiredService<StaticThemeService>();
-    Console.WriteLine("🚀 Starting RankMaster Backend on Railway...");
+    Console.WriteLine("🚀 Starting RankMaster V2 Backend on Railway...");
     
     try
     {
